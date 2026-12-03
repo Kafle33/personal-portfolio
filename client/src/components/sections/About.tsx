@@ -78,10 +78,10 @@ export const About = () => {
                         >
                             <div className="space-y-6 text-lg leading-relaxed text-foreground/90">
                                 <motion.p variants={itemVariants} className="text-justify">
-                                    <span className="text-primary font-bold text-2xl mr-1">C</span>ertified Geomatics Engineer and Backend/WebGIS Developer at NAXA where I build tools for AI-based Earth Observation, spatial data processing, and decision-support systems. Experienced in GeoAI, combining drone and Sentinel data and have worked with international projects like GeoNadir.
+                                    <span className="text-primary font-bold text-2xl mr-1">I</span>’m a geospatial engineer and Erasmus Mundus scholar based in Salzburg, Austria. I’m in the first year of the Copernicus Master in Digital Earth (CDE) at the University of Salzburg, specializing in GeoData Science. I began the programme in September 2026, with second-year mobility at the University of Southern Brittany (Université Bretagne Sud/UBS) in France.
                                 </motion.p>
                                 <motion.p variants={itemVariants} className="text-justify">
-                                    Focused on applying AI with EO technologies to monitor land and environmental change, with a focus on sustainable solutions for the Global South. I architect production-ready backends using Django, FastAPI, and Docker, deploying on AWS infrastructure with PostGIS spatial databases and GeoServer tile services.
+                                    My professional experience includes geospatial software and backend development, Earth Observation workflows, and UAV–satellite data integration. I’m developing research interests in AI for Earth Observation, satellite remote sensing, and geospatial approaches to environmental and disaster-risk challenges.
                                 </motion.p>
                                 <motion.p variants={itemVariants} className="text-justify italic text-muted-foreground">
                                     Outside of work, I enjoy hiking, meeting new people, sharing ideas, and collaborating across cultures.

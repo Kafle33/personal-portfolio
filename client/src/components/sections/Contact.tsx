@@ -53,7 +53,7 @@ export const Contact = () => {
             id: 'researchgate',
             icon: "fab fa-researchgate",
             label: "ResearchGate",
-            value: "Publications",
+            value: "View profile",
             href: personalInfo.researchgate,
             color: "text-[#00ccbb]",
             bgColor: "bg-[#00ccbb]/10"

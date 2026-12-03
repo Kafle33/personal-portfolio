@@ -6,9 +6,10 @@ interface GeospatialPreloaderProps {
 }
 
 import { CONTINENTS } from "./continents-data";
-import { NEPAL_BORDER } from "./nepal-data";
+import { NEPAL_BORDERS } from "./nepal-data";
 
 const TAU = Math.PI * 2;
+const NEPAL = { lat: 27.7172, lon: 85.324 };
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 const easeInOutCubic = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -48,13 +49,12 @@ function GlobeScene({ reducedMotion }: { reducedMotion: boolean }) {
     if (canvas.parentElement) ro.observe(canvas.parentElement);
 
     const TILT = (-28.2 * Math.PI) / 180;
-    const NEPAL = { lat: 28.2096, lon: 83.9856 };
 
     // Rotation choreography: one full revolution plus the offset needed so the
     // deceleration lands Nepal exactly front-center (λ=0) as loading completes.
     // ease-in-out: the globe spins up, sweeps around, and settles on Nepal.
     const ROT_START = (-154 * Math.PI) / 180;
-    const ROT_END = (-NEPAL.lon * Math.PI) / 180; // Nepal at λ=0 → front-center
+    const ROT_END = (-NEPAL.lon * Math.PI) / 180;
     const ROT_DELTA = ROT_END - ROT_START + TAU; // full extra revolution, same end
     const SPIN_MS = 3050;
 
@@ -314,7 +314,7 @@ function GlobeScene({ reducedMotion }: { reducedMotion: boolean }) {
 
       /* Nepal: GPS-beacon treatment — illuminated border, breathing emissive
          lift, slow sonar ping, ground-station light column, cool callout.
-         Cyan instrumentation that reads as part of the globe, not a patch. */
+         Retained as the portfolio's origin point. */
       const nepal = project(NEPAL.lat, NEPAL.lon);
       if (nepal.z > 0) {
         const vis = Math.min(1, nepal.z * 1.6);
@@ -332,14 +332,16 @@ function GlobeScene({ reducedMotion }: { reducedMotion: boolean }) {
         // Illuminated outline: wide soft bloom pass under a thin bright pass
         const traceNepal = () => {
           ctx.beginPath();
-          let firstNp = true;
-          for (const [lat, lon] of NEPAL_BORDER) {
-            const p = project(lat, lon);
-            if (p.z > 0) {
-              if (firstNp) ctx.moveTo(p.x, p.y);
-              else ctx.lineTo(p.x, p.y);
-              firstNp = false;
-            } else firstNp = true;
+          for (const border of NEPAL_BORDERS) {
+            let firstNp = true;
+            for (const [lat, lon] of border) {
+              const p = project(lat, lon);
+              if (p.z > 0) {
+                if (firstNp) ctx.moveTo(p.x, p.y);
+                else ctx.lineTo(p.x, p.y);
+                firstNp = false;
+              } else firstNp = true;
+            }
           }
         };
         traceNepal();
@@ -396,10 +398,10 @@ function GlobeScene({ reducedMotion }: { reducedMotion: boolean }) {
           ctx.stroke();
           ctx.fillStyle = `rgba(186, 240, 250, ${0.9 * callA})`;
           ctx.font = "600 9px ui-monospace, SFMono-Regular, monospace";
-          ctx.fillText("NEPAL · GS-01", lx + 3, ly - 4);
+          ctx.fillText("NEPAL · ORIGIN", lx + 3, ly - 4);
           ctx.fillStyle = `rgba(170, 205, 195, ${0.65 * callA})`;
           ctx.font = "8px ui-monospace, SFMono-Regular, monospace";
-          ctx.fillText("28.2096°N 83.9856°E", lx + 3, ly + 9);
+          ctx.fillText("27.7172°N 85.3240°E", lx + 3, ly + 9);
         }
       }
 

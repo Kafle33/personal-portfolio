@@ -19,10 +19,12 @@ interface CommandPaletteProps {
 const ZOOM_LEVELS: Record<string, string> = {
     hero: "z0",
     about: "z4",
+    education: "z6",
     skills: "z8",
     experience: "z10",
-    projects: "z12",
-    certifications: "z14",
+    research: "z12",
+    projects: "z14",
+    certifications: "z16",
     contact: "z18",
 };
 

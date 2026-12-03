@@ -1,21 +1,31 @@
-export const NEPAL_BORDER: number[][] = [
-    [30.45, 80.05], // Limpiyadhura (Northwest tip)
-    [30.25, 81.05], // Lipulekh
-    [30.44, 81.28], // Humla
-    [29.72, 82.48], // Mugu
-    [29.12, 84.12], // Mustang
-    [28.42, 85.32], // Rasuwa
-    [28.12, 87.12], // Sankhuwasabha
-    [27.92, 88.18], // Taplejung (Northeast)
-    [27.12, 88.12], // Ilam
-    [26.62, 88.12], // Jhapa (Southeast)
-    [26.32, 87.12], // Morang
-    [26.52, 86.12], // Saptari
-    [26.92, 85.12], // Parsa
-    [27.22, 84.12], // Chitwan
-    [27.52, 83.12], // Rupandehi
-    [27.82, 82.12], // Dang
-    [28.12, 81.12], // Banke
-    [28.42, 80.06], // Kanchanpur (Southwest)
-    [30.45, 80.05]  // Back to Limpiyadhura
-];
+import nepalBoundarySource from "../../data/nepal-boundary.geojson?raw";
+
+type Position = [number, number, ...number[]];
+type BoundaryGeometry =
+    | { type: "Polygon"; coordinates: Position[][] }
+    | { type: "MultiPolygon"; coordinates: Position[][][] };
+
+const boundary = JSON.parse(nepalBoundarySource) as {
+    features?: Array<{ geometry?: BoundaryGeometry | null }>;
+};
+const geometry = boundary.features?.find((feature) => feature.geometry)?.geometry;
+
+if (!geometry) {
+    throw new Error("Nepal boundary GeoJSON does not contain a polygon geometry.");
+}
+
+const outerRings = geometry.type === "Polygon"
+    ? [geometry.coordinates[0]]
+    : geometry.coordinates.map((polygon) => polygon[0]);
+
+if (outerRings.length === 0 || outerRings.some((ring) => !ring || ring.length < 4)) {
+    throw new Error("Nepal boundary GeoJSON contains an invalid outer ring.");
+}
+
+// geoBoundaries gbOpen/NPL/ADM0 from Open Data Nepal (boundary year 2019), simplified
+// for globe rendering with a 0.01-degree Douglas-Peucker tolerance.
+// https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/NPL/ADM0/geoBoundaries-NPL-ADM0_simplified.geojson
+// Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+export const NEPAL_BORDERS: [number, number][][] = outerRings.map((ring) =>
+    ring.map(([longitude, latitude]) => [latitude, longitude])
+);

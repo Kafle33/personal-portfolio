@@ -18,8 +18,10 @@ import { CommandPalette } from "../components/layout/CommandPalette";
 // Section Components
 import { Hero } from "../components/sections/Hero";
 import { About } from "../components/sections/About";
+import { Education } from "../components/sections/Education";
 import { Skills } from "../components/sections/Skills";
 import { Experience } from "../components/sections/Experience";
+import { ResearchInterests } from "../components/sections/ResearchInterests";
 import { Projects } from "../components/sections/Projects";
 import { Certifications } from "../components/sections/Certifications";
 import { Contact } from "../components/sections/Contact";
@@ -36,7 +38,7 @@ export default function Home() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ["hero", "about", "skills", "experience", "projects", "certifications", "contact"];
+      const sections = ["hero", "about", "education", "skills", "experience", "research", "projects", "certifications", "contact"];
       const current = sections.find(section => {
         const element = document.getElementById(section);
         if (element) {
@@ -91,8 +93,10 @@ export default function Home() {
       <main>
         <Hero start={!isLoading} />
         <About />
+        <Education />
         <Skills />
         <Experience onItemClick={setSelectedItem} />
+        <ResearchInterests />
         <Projects onItemClick={setSelectedItem} />
         <Certifications onItemClick={setSelectedItem} />
         <Contact />

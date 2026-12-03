@@ -64,7 +64,7 @@ export const Hero = ({ start = true }: HeroProps) => {
     };
 
     return (
-        <section ref={sectionRef} id="hero" className="geospatial-grid min-h-screen flex items-center pt-20 relative overflow-hidden">
+        <section ref={sectionRef} id="hero" className="geospatial-grid min-h-screen flex items-center pt-16 md:pt-28 pb-8 md:pb-0 relative overflow-hidden">
             {/* 3D wireframe terrain flyover — high-perf devices only, unmounts off-screen */}
             {tier === "high" && inView && (
                 <Suspense fallback={null}>
@@ -79,14 +79,14 @@ export const Hero = ({ start = true }: HeroProps) => {
 
             <motion.div
                 style={{ scale }}
-                className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-white relative z-10"
+                className="w-full min-w-0 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-white relative z-10"
             >
-                <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
+                <div className="grid md:grid-cols-2 gap-5 sm:gap-6 md:gap-10 lg:gap-16 items-center">
                     <motion.div
                         variants={containerVariants}
                         initial="hidden"
                         animate={start ? "visible" : "hidden"}
-                        className="space-y-8 order-2 md:order-1"
+                        className="min-w-0 space-y-4 md:space-y-8 order-2 md:order-1"
                     >
                         <div className="space-y-4">
                             <motion.div variants={itemVariants}>
@@ -125,7 +125,9 @@ export const Hero = ({ start = true }: HeroProps) => {
                                 </div>
                                 <div>
                                     <p className="font-medium text-white">{personalInfo.location}</p>
-                                    <p className="text-xs font-mono opacity-60">{personalInfo.coordinates}</p>
+                                    {personalInfo.coordinates && (
+                                        <p className="text-xs font-mono opacity-60">{personalInfo.coordinates}</p>
+                                    )}
                                 </div>
                             </div>
 
@@ -148,13 +150,26 @@ export const Hero = ({ start = true }: HeroProps) => {
                             </div>
                         </motion.div>
 
+                        <motion.div
+                            variants={itemVariants}
+                            className="max-w-xl rounded-2xl border border-white/10 bg-white/5 px-3 py-2 text-xs sm:text-sm text-white/80 backdrop-blur-sm"
+                        >
+                            <p className="mb-0.5 flex items-center gap-2 font-semibold text-white">
+                                <i className="fas fa-handshake text-emerald-300" aria-hidden></i>
+                                Open to Summer 2027 opportunities
+                            </p>
+                            <p>
+                                Hybrid, 2–3 month internships, research assistantships, or academic collaborations in Earth Observation/AI4EO and geospatial data science/remote sensing.
+                            </p>
+                        </motion.div>
+
                         <motion.div variants={itemVariants} className="flex flex-wrap gap-4 pt-4">
                             <CTAButton href={personalInfo.github} icon="fab fa-github" label="GitHub" variant="white" />
                             <CTAButton href={personalInfo.linkedin} icon="fab fa-linkedin" label="LinkedIn" variant="blue" />
                             <CTAButton href={personalInfo.researchgate} icon="fab fa-researchgate" label="ResearchGate" variant="teal" />
                         </motion.div>
 
-                        <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-8 border-t border-white/10">
+                        <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-6 sm:pt-8 border-t border-white/10">
                             <motion.a
                                 href={personalInfo.cv}
                                 target="_blank"
@@ -186,7 +201,7 @@ export const Hero = ({ start = true }: HeroProps) => {
                         initial={{ opacity: 0, scale: 0.9, y: 30 }}
                         animate={start ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.9, y: 30 }}
                         transition={{ duration: 0.8, ease: easing.smooth, delay: 0.3 }}
-                        className="order-1 md:order-2 relative mt-10 md:mt-8 flex justify-center md:justify-end"
+                        className="order-1 md:order-2 relative mt-6 md:mt-8 flex justify-center md:justify-end"
                     >
                         <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10 group w-40 h-40 sm:w-48 sm:h-48 md:w-auto md:h-auto">
                             <img

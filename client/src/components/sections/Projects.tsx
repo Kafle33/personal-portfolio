@@ -21,10 +21,10 @@ export const Projects = ({ onItemClick }: ProjectsProps) => {
         <section ref={sectionRef} id="projects" className="py-24">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <SectionHeader
-                    title="Research & Projects"
+                    title="Projects"
                     icon="fa-rocket"
                     iconColor="text-emerald-custom"
-                    subtitle="Innovative solutions combining AI, Earth Observation, and WebGIS."
+                    subtitle="Selected professional and personal work in Earth Observation, WebGIS, and spatial data science."
                 />
 
                 {tier === "high" && nearView && (

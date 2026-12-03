@@ -61,8 +61,10 @@ export interface PortfolioItem {
 export const navItems = [
     { id: "hero", label: "Home" },
     { id: "about", label: "About" },
+    { id: "education", label: "Education" },
     { id: "skills", label: "Skills" },
     { id: "experience", label: "Experience" },
+    { id: "research", label: "Research Interests" },
     { id: "projects", label: "Projects" },
     { id: "certifications", label: "Certifications" },
     { id: "contact", label: "Contact" }
@@ -75,9 +77,10 @@ export const experiencesData: PortfolioItem[] = [
         period: "May 2023 - Dec 2023",
         link: "https://naxa.com.np",
         location: { lat: 27.7172, lng: 85.324, place: "Kathmandu, Nepal" },
-        description: "WebGIS Developer & Backend Engineer specializing in geospatial solutions, Earth observation data processing, and AI-driven analytics.",
+        description: "Previous WebGIS and backend experience spanning trainee and developer roles, with work in Earth Observation, drought monitoring, urban mapping, and geospatial systems.",
         images: [naxa1, naxa3, naxa2],
         details: [
+            "WebGIS/Backend Trainee: 1 May 2023 – 1 August 2023; WebGIS/Backend Developer: 1 August 2023 – 30 December 2023.",
             "Khaderi-Alert (Drought Monitoring System): Integrated multi-source Earth Observation and meteorological data for real-time drought modeling; developed modular systems for drought severity assessment, hotspot mapping, and risk ranking; created interactive Web-GIS platform with real-time alerts.",
             "AI & Urban Planning Analyst – DMAPS: Used AI and EO data to digitize urban landscapes and generate spatial models; engineered backend systems using PostGIS and GIST indexing; developed geospatial tools for sustainable urban planning including Janakpur (8,932 buildings) and Bheemdatta (36,139 buildings).",
             "FMTM-HOTSOM (Open Source Contribution): Integrated geospatial data using Python and PostGIS; collaborated with international teams to improve system usability, reliability, and scalability for urban and disaster mapping.",
@@ -88,10 +91,10 @@ export const experiencesData: PortfolioItem[] = [
     {
         id: "geonadir",
         title: "GeoNadir – Queensland, Australia",
-        period: "1 Jan 2024 – Current",
+        period: "1 Jan 2024 – July 2026",
         link: "https://geonadir.com/",
         location: { lat: -16.9186, lng: 145.7781, place: "Cairns, QLD, Australia" },
-        description: "Integrated Copernicus satellite data in GeoNadir’s drone mapping platform for a globally accessible EO system.",
+        description: "Previous WebGIS/Backend Developer role integrating Copernicus satellite data into a drone-mapping platform and contributing to Earth Observation analysis and geospatial processing.",
         images: [
             randomForest,
             randomForestSanky,
@@ -108,11 +111,12 @@ export const experiencesData: PortfolioItem[] = [
             vectorStats,
         ],
         details: [
-            "Applied AI-based classification using Object-Based and Pixel-Based Image Analysis for precise land cover mapping.",
-            "Developed features using zero-shot image segmentation (Segment Anything Model & Grounding DINO) to digitize features.",
-            "Predicted feature density in Sentinel-2 imagery using heatmaps and linear regression.",
-            "Performed geospatial processing and analysis on AWS (S3, EC2, Lambda, RDS) ensuring scalability and secure data handling.",
-            "Supported FAIR data mission by enabling scalable, interoperable drone-to-satellite datasets with open access and reproducible pipelines.",
+            "Integrated Copernicus satellite data into GeoNadir’s drone-mapping platform.",
+            "Applied object-based and pixel-based image analysis to multiband imagery for land-cover mapping.",
+            "Developed zero-shot feature digitisation using Segment Anything Model (SAM) and Grounding DINO.",
+            "Used linear regression to predict feature density in Sentinel-2 imagery from drone-classified raster heatmaps.",
+            "Contributed to geospatial processing and backend development, including cloud workflows on AWS (S3, EC2, Lambda, RDS).",
+            "Supported interoperable drone-to-satellite datasets and reproducible workflows.",
             "Website: https://geonadir.com/"
         ],
         technologies: ["FastAPI", "WebSocket", "COG", "AWS S3", "Docker", "GDAL", "Celery", "DEM/DTM", "UAV Processing"]
@@ -247,9 +251,9 @@ export const skillsData = [
 
 export const personalInfo = {
     name: "Roshan Kafle",
-    role: ["Geospatial Engineer", "WebGIS & Backend Developer"],
-    location: "Pokhara, Gandaki, Nepal",
-    coordinates: "28.2096°N, 83.9856°E",
+    role: ["Erasmus Mundus Scholar & Geospatial Engineer", "Copernicus Master in Digital Earth (CDE) · GeoData Science"],
+    location: "Salzburg, Austria",
+    coordinates: "",
     email: "roshankafle33@gmail.com",
     phone: "+977 9766453290",
     github: "https://github.com/Kafle33",
