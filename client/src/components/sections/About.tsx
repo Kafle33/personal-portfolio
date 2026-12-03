@@ -5,7 +5,7 @@ import { easing, viewportOnce } from "../../lib/animations";
 
 /** Field-log statistics, counted up on scroll */
 const missionStats = [
-    { value: 3, suffix: "+", label: "Years surveying & building" },
+    { value: 4, suffix: "+", label: "Years surveying & building" },
     { value: 45071, suffix: "", label: "Buildings digitized (DMAPS)" },
     { value: 8, suffix: "+", label: "Geospatial systems shipped" },
     { value: 12, suffix: "+", label: "Certifications & trainings" },
