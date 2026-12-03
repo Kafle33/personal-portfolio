@@ -1,4 +1,4 @@
-import{j as o,r as t}from"./index-OhWZvER4.js";import{C as c,a as r,u as v}from"./react-three-fiber.esm-WkYmvs5l.js";const p=`
+import{j as o,r as t}from"./index-dZ60yc91.js";import{C as c,a as r,u as v}from"./react-three-fiber.esm-kv9jczGD.js";const p=`
     uniform float uTime;
     varying float vElevation;
     varying float vDistance;
