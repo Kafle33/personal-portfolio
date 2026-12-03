@@ -159,7 +159,7 @@ export const Hero = ({ start = true }: HeroProps) => {
                                 Open to Summer 2027 opportunities
                             </p>
                             <p>
-                                Hybrid, 2–3 month internships, research assistantships, or academic collaborations in Earth Observation/AI4EO and geospatial data science/remote sensing.
+                                2–3 month internships, research assistantships, or academic collaborations in Earth Observation/AI4EO and geospatial data science/remote sensing.
                             </p>
                         </motion.div>
 
